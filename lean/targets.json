@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "588153f4e30169a62b6f93b2995937b7c172d5cb6f29ebdc91c9f7b0e257a8e2",
-      "source": {
-        "revision": "cadae2d6a46827bcd526b10ee74a693272c6e413",
-        "path": "README.md",
-        "sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section VI, p. 11 in the Rényi Institute PDF. The paragraph beginning “Another challenging and interesting problem”, final sentence.",
-        "prior_credit": "Erdős records a power lower bound by Sarvadaman Chowla, Paul Erdős and Ernst G. Straus, and a stronger one by Richard M. Wilson. Thomas Beth later raised the exponent to the reciprocal of fourteen point eight. The frozen proposition expresses the square-root conjecture."
-      },
       "reading": {
         "en": {
           "statement": "Let \\(f(n)\\) denote the largest size of a set of pairwise orthogonal Latin squares of order \\(n\\). Do there exist a real constant \\(c>0\\) and a positive integer \\(N\\) such that for every integer \\(n\\ge N\\),\n\\[\nf(n)>c\\sqrt n \\,?\n\\]",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 724 题的两两正交拉丁方平方根下界猜想",
           "value": "若能证明这个命题，就能保证每个充分大的整数阶上都有规模至少为阶数平方根乘以同一个正数的两两正交拉丁方族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "对自然数最终量词，阈值可提高到至少二，使整数与自然数的量化范围一致，且保证平方根严格正。任意固定阶都有非空且有界的候选基数集合。",
+        "correspondence": {
+          "conclusion": "冻结目标询问 f(n) 是否最终至少为同一个正系数乘以阶数平方根。因为阶数至少为一时平方根严格为正，缩小一半系数即可得到原文的严格大于。",
+          "correspondence": "有限阵列的逐行逐列与叠加条件双向等价，候选集大小存在最大值，自然数 atTop 等价于存在一个阈值后的全称量化。严格和非严格下界在存在正系数的量化下互相推出，证明或否证同一个冻结目标都能回答原问。",
+          "definitions": "英中稿所说的逐行逐列恰出现一次，以及叠加时每个有序符号对恰出现一次，均由同基数有限集合上的单射表达。Lean 用成对条件和有限集基数的最大值定义 f(n)。",
+          "hypotheses": "存在正实系数和正整数阈值。对达到阈值的每个整数阶，均须使用同一系数。集合成员同阶，任意两个不同成员须正交。",
+          "reviewer": "site-review-ebuGZv_WEukssqz1in8r1reL7WoAKZ_g7LDEbyc2Z18",
+          "scope": "题号 724 来自 Erdős Problems 索引。冻结范围是原文该段的平方根下界。管理回读的 subject/combinatorics、source/research-paper、form/conjecture 和 collection/erdos-problems 均与来源和对象相符。",
+          "source_statement": "Paul Erdős 的 Combinatorica 1981 年论文第 VI 节，Rényi PDF 第 11 页，段首为 “Another challenging and interesting problem”。其中定义 f(n) 为 n 阶两两正交拉丁方的最大个数，末句是 “The \"final Truth\" is perhaps f(n) > cn^{1/2}.” https://users.renyi.hu/~p_erdos/1981-16.pdf#page=11"
+        },
+        "dependencies": "冻结代码导入 Mathlib 以使用 Matrix、Finset、Set.Pairwise、Nat sSup、atTop 和 Real.sqrt。结构、正交关系和目标已与注释中登记的 Formal Conjectures 固定提交核对，数学对应关系由这些定义和有限性得到。",
+        "domains": "n、行列指标、符号与族基数分别使用自然数、Fin n、Fin n 与自然数。正系数、自然数阶的平方根及下界比较使用实数。",
+        "evidence": {
+          "audit_sha256": "28ed9db298853dce92ec5c906c034526dee97a980f3910cf79d2d53cadbe74a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0003ea9015ef98f92fb4d1d07f7a52ce37d9c14c60a0e8009903dfd6de03a35"
+        },
+        "nonvacuity": "每个正阶存在循环拉丁方，空集始终是候选，有限个矩阵给出族大小上限。目标中的系数严格为正，自然数尾部无上界，因而实质要求族大小在全部充分大阶上增长。",
+        "preparer": "site-publication-cadae2d6a46827bcd526b10ee74a693272c6e413",
+        "reviewer": "site-review-ebuGZv_WEukssqz1in8r1reL7WoAKZ_g7LDEbyc2Z18",
+        "source_sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308",
+        "target_digest": "588153f4e30169a62b6f93b2995937b7c172d5cb6f29ebdc91c9f7b0e257a8e2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, p. 11 in the Rényi Institute PDF. The paragraph beginning “Another challenging and interesting problem”, final sentence.",
+        "path": "README.md",
+        "prior_credit": "Erdős records a power lower bound by Sarvadaman Chowla, Paul Erdős and Ernst G. Straus, and a stronger one by Richard M. Wilson. Thomas Beth later raised the exponent to the reciprocal of fourteen point eight. The frozen proposition expresses the square-root conjecture.",
+        "revision": "cadae2d6a46827bcd526b10ee74a693272c6e413",
+        "sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308"
+      },
+      "state": "ready",
+      "target_digest": "588153f4e30169a62b6f93b2995937b7c172d5cb6f29ebdc91c9f7b0e257a8e2"
     }
   }
 }
