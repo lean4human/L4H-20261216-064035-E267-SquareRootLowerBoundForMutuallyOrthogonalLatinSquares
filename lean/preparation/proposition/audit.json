@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "阶数为零时行列条件为空，阶数为一时行列各有一个格。最终阈值可取至少二。",
+      "clause": "latin-square",
+      "conclusion": "两项单射条件给出每个符号在每行、每列恰出现一次，反过来这个出现次数条件也给出两项单射。",
+      "definitions": "行、列和符号同用 Fin n。每行和每列都是从 Fin n 到 Fin n 的映射，有限同基数使单射等价于双射。",
+      "dependencies": "证明对应关系使用 Fin n 的有限性、Matrix 的行索引和 transpose 的列索引。列没有误作第二组行。",
+      "hypotheses": "矩阵已有 n 行、n 列和 n 个可用符号，逐行逐列的单射条件同时要求各符号出现一次。",
+      "nonvacuity": "每个正阶都有以行号与列号之和模 n 为表项的拉丁方，定义涵盖实际可构造的方阵。",
+      "quantifiers": "对每个行指标和每个列指标分别要求符号映射单射，完整覆盖方阵的所有行列。",
+      "scope_and_credit": "英稿定义与中稿首句在尺寸、符号数和出现次数上相同。Lean 结构改写自固定版本的 Formal Conjectures。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶和一阶的有序对映射在各自有限集合上仍满足同一等价。大阶时重复对会使单射失败。",
+      "clause": "orthogonal-pair",
+      "conclusion": "叠加后每个有序对恰出现一次等价于位置到有序对的双射，因此等价于源码中的单射。",
+      "definitions": "格位置与有序符号对的类型同为 Fin n 的笛卡尔平方。有限单射因而覆盖全部有序符号对。",
+      "dependencies": "同基数来自行、列和符号均采用 Fin n。交换两个方阵等同交换有序对坐标，保持单射。",
+      "hypotheses": "两个参数具有同一个阶数 n，并各自满足拉丁方条件。族中的不同成员约束由 Pairwise 添加。",
+      "nonvacuity": "阶数大于一时，同一个方阵叠加自身会缺少非对角符号对，显示叠加条件有实际约束。",
+      "quantifiers": "给定两个同阶方阵，单射条件比较全部两个格位置。每个位置产生一个有序符号对。",
+      "scope_and_credit": "这里实现的是英中稿一致的正交定义。原文的较小指数和 Euler 猜想的反例属于上下文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族提供零这个候选，单元素族的两两条件为空。有限上界对零阶和一阶同样适用。",
+      "clause": "largest-family",
+      "conclusion": "候选集合包含零且有有限上界，故自然数上的上确界由某个候选达到，确实等于最大族大小。",
+      "definitions": "Finset 的基数直接计数不同方阵。Set.Pairwise 在转换后的集合上只考察相异的成员。",
+      "dependencies": "Lean 结构的证明字段由证明无关性确定，有限矩阵决定结构成员。Nat sSup 对非空有界集合给出最大值。",
+      "hypotheses": "任意候选集合中的方阵都具有同一阶数，且每一对不同成员都须满足 IsOrthogonal。",
+      "nonvacuity": "正阶的循环拉丁方给出大小一的候选。对任意阶，方阵由有限矩阵值唯一决定，族的大小有界。",
+      "quantifiers": "在自然数候选大小中，取存在同阶有限集、其基数为该值且所有不同成员正交的最大大小。",
+      "scope_and_credit": "原文的 f(n) 与冻结稿首句均取两两正交拉丁方最多的个数。这一极值定义为平方根命题提供对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值可排除零阶和一阶。对余下阶数，平方根严格正，所以缩小正系数会严格缩小右侧下界表达式。",
+      "clause": "uniform-square-root-bound",
+      "conclusion": "原文严格下界直接推出 Lean 的不严格下界。反向保留阈值且至少取二，用 c 的一半得到严格下界。",
+      "definitions": "自然数阶和最大族大小嵌入实数，Real.sqrt 取 n 的非负平方根。atTop 给出一个统一的阶数阈值。",
+      "dependencies": "对应关系使用自然数 atTop 的最终量词、实数平方根的正性，以及最大族基数到实数的强制转换。",
+      "hypotheses": "双语题面的正整数阈值可取任一自然阈值与一或二的最大值。范围纳入从该阈值起的全部整数阶。",
+      "nonvacuity": "自然数的 atTop 尾部包含任意大的阶数，且 c 严格正。目标要求一个覆盖整个尾部的统一保证。",
+      "quantifiers": "存在一个严格正的实数 c，随后对 atTop 中最终的每个自然数 n 使用同一个 c。",
+      "scope_and_credit": "Erdős 1981 年文中这段末句提出平方根阶猜想。当时已知的两个指数和 Beth 后来的指数均小于二分之一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文正整数阈值容许提高到至少二。自然数中额外的零阶以及一阶不影响最终量化的命题。",
+      "clause": "zh-definitions-and-assumptions",
+      "conclusion": "中文的四句定义和条件与英稿逐项相合，Lean 中的有限矩阵、对映射、互异成员和尾部量词分别实现这些条件。",
+      "definitions": "中文所说方阵、叠加和集合依次对应 LatinSquare、IsOrthogonal 和 Finset 上的 Pairwise。",
+      "dependencies": "同一 Lean 片段提供矩阵行列索引、叠加映射、有限集基数与 atTop，分别覆盖中文假设涉及的结构和量词。",
+      "hypotheses": "每行每列恰一次、叠加后每个有序对恰一次，均由同基数有限集合上的单射表达。终究各阶共用同一正系数。",
+      "nonvacuity": "循环拉丁方说明逐行逐列条件可实现。正阶的有序符号对与格子同样多，因此叠加条件检验每一个对。",
+      "quantifiers": "中文假设逐项约束每行、每列、叠加所得的每个有序对、集合中的每对不同成员及从阈值起的每个整数阶。",
+      "scope_and_credit": "管理回读的中文假设与冻结稿逐字相同。KaTeX 0.19.1 渲染五处行内公式，阵列尺寸输出乘号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "题面把 n 等于 N 的阶数也纳入范围。Lean 允许将阈值提高，保留同样的最终量词含义。",
+      "clause": "zh-statement",
+      "conclusion": "中文正文保留原文严格大于。取任意合格的 Lean 正系数的一半并提高阈值即可恢复严格大于，反向由严格推出不严格。",
+      "definitions": "中文所用的 f 对应 maxMOLS，阶数平方根对应 Real.sqrt，中文的从阈值起对应自然数的 atTop。",
+      "dependencies": "中文正文与英文正文各有五处行内公式和一处独立公式。KaTeX 0.19.1 的实际输出保留正性、阈值、严格号、根号与问号。",
+      "hypotheses": "没有加入素数幂、同余类或子序列条件。中文题目中的所有整数阶受正阈值限制，因而与 Lean 自然数尾部一致。",
+      "nonvacuity": "正系数与无穷的整数尾部一起排除空泛成立。若该命题为假，每个正系数在任意阈值以后都能遇到失败的阶数。",
+      "quantifiers": "中文先定义每个阶数的最大族大小，再询问是否存在同一个正实数及正整数阈值，使每个更大或相等的整数阶满足下界。",
+      "scope_and_credit": "两个语言的标题均明确指向 Erdős Problems 索引第 724 题，并与 1981 年原文讨论的最终下界对应。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0003ea9015ef98f92fb4d1d07f7a52ce37d9c14c60a0e8009903dfd6de03a35",
+  "repository": "lean4human/L4H-20261216-064035-E267-SquareRootLowerBoundForMutuallyOrthogonalLatinSquares",
+  "reviewer_operation": "site-review-ebuGZv_WEukssqz1in8r1reL7WoAKZ_g7LDEbyc2Z18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1981 年原文第 VI 节 PDF 第 11 页同一段先定义 f(n)，记载 Chowla、Erdős 与 Straus 的严格下界指数为 1/91，随后给出当时 Wilson 的记录 1/17，末句再提出平方根阶。Beth 1983 年的 DOI 书目和 Erdős Problems 第 724 题后续说明支持归功于 Beth 的 1/14.8 改进。三个已知指数均小于 1/2。引文第一条以 original-conjecture 保存 Paul Erdős 和文献年份 1981，Beth 论文与 Bloom 索引作为背景引文。管理回读保留这一角色，和初次请求的引文及作者贡献一致。两种正文共同保留正系数、统一阈值、所有后续整数阶和严格平方根下界，并与固定 Lean 双向等价。两语种题名、出处、正文和假设与同版管理回读逐字相同。KaTeX 0.19.1 完成两种语言各十一处公式的行内和独立渲染。管理回读保存组合数学学科、研究论文出处、猜想形式和 Erdős 问题系列。",
+  "source_digest": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308",
+  "target_id": "proposition"
+}

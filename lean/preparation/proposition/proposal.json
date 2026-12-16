@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Latin square of order \\(n\\) is an \\(n\\times n\\) array on \\(n\\) symbols in which each symbol occurs exactly once in each row and each column.",
+      "id": "latin-square",
+      "lean_fragment": "structure Erdos724.LatinSquare (n : ℕ) where\n  mat : Matrix (Fin n) (Fin n) (Fin n)\n  row_injective : ∀ i, Function.Injective (mat i)\n  col_injective : ∀ j, Function.Injective (mat.transpose j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two squares of the same order are orthogonal if superimposing them gives each ordered pair of symbols exactly once.",
+      "id": "orthogonal-pair",
+      "lean_fragment": "def Erdos724.IsOrthogonal {n : ℕ} (L M : Erdos724.LatinSquare n) : Prop :=\n  Function.Injective fun p : Fin n × Fin n => (L.mat p.1 p.2, M.mat p.1 p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(f(n)\\) denote the largest size of a set of pairwise orthogonal Latin squares of order \\(n\\).",
+      "id": "largest-family",
+      "lean_fragment": "noncomputable def Erdos724.maxMOLS (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ S : Finset (Erdos724.LatinSquare n), S.card = k ∧\n    (S : Set (Erdos724.LatinSquare n)).Pairwise Erdos724.IsOrthogonal}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real constant \\(c>0\\) and a positive integer \\(N\\) such that for every integer \\(n\\ge N\\),\n\\[\nf(n)>c\\sqrt n \\,?\n\\]",
+      "id": "uniform-square-root-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * Real.sqrt (n : ℝ) ≤ (Erdos724.maxMOLS n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(n\\) 阶拉丁方是用 \\(n\\) 个符号填成的 \\(n\\times n\\) 方阵，每个符号在每行、每列恰出现一次。两个同阶拉丁方正交，是指将它们叠加时每个有序符号对恰出现一次。集合内任意两个不同的拉丁方都须正交。从 \\(N\\) 起的每个整数阶数都须使用同一个 \\(c\\)。",
+      "id": "zh-definitions-and-assumptions",
+      "lean_fragment": "structure Erdos724.LatinSquare (n : ℕ) where\n  mat : Matrix (Fin n) (Fin n) (Fin n)\n  row_injective : ∀ i, Function.Injective (mat i)\n  col_injective : ∀ j, Function.Injective (mat.transpose j)\n\n/-- The ordered pair of symbols determines its cell in two superimposed squares. -/\ndef Erdos724.IsOrthogonal {n : ℕ} (L M : Erdos724.LatinSquare n) : Prop :=\n  Function.Injective fun p : Fin n × Fin n => (L.mat p.1 p.2, M.mat p.1 p.2)\n\n/-- The maximum size of a pairwise orthogonal set of Latin squares of order `n`. -/\nnoncomputable def Erdos724.maxMOLS (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ S : Finset (Erdos724.LatinSquare n), S.card = k ∧\n    (S : Set (Erdos724.LatinSquare n)).Pairwise Erdos724.IsOrthogonal}\n\nopen Filter\n\n/-- Erdős's square-root lower bound for all sufficiently large orders. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * Real.sqrt (n : ℝ) ≤ (Erdos724.maxMOLS n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 \\(f(n)\\) 为一族 \\(n\\) 阶两两正交拉丁方最多能包含的方阵数。是否存在实常数 \\(c>0\\) 和正整数 \\(N\\)，使得对每个整数 \\(n\\ge N\\)，都有\n\\[\nf(n)>c\\sqrt n \\,?\n\\]",
+      "id": "zh-statement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * Real.sqrt (n : ℝ) ≤ (Erdos724.maxMOLS n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cadae2d6a46827bcd526b10ee74a693272c6e413",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target adapts the definitions and statement from Formal Conjectures. It specifies the largest family of distinct, pairwise orthogonal squares and asks for a uniform bound over the tail of the natural orders.",
+      "credit": "Paul Erdős proposed the square-root bound in his 1981 paper. He credited Sarvadaman Chowla, Paul Erdős and Ernst G. Straus with the earlier power bound and Richard M. Wilson with the 1981 record. Thomas Beth improved the exponent again in 1983. Thomas F. Bloom catalogued the question as Erdős Problem 724.",
+      "motivation": "The maximum number of mutually orthogonal Latin squares depends on the order. Erdős asked whether a single positive multiple of the square root gives a lower bound at every sufficiently large order.",
+      "statement": "Let \\(f(n)\\) denote the largest size of a set of pairwise orthogonal Latin squares of order \\(n\\). Do there exist a real constant \\(c>0\\) and a positive integer \\(N\\) such that for every integer \\(n\\ge N\\),\n\\[\nf(n)>c\\sqrt n \\,?\n\\]",
+      "title": "Erdős Problem 724 on a Square-Root Lower Bound for Mutually Orthogonal Latin Squares"
+    },
+    "zh": {
+      "contribution": "本站从 Formal Conjectures 改写定义和陈述，将两两正交拉丁方族的最大基数以及充分大整数阶上的统一下界固定为闭合 Lean 命题。",
+      "credit": "Paul Erdős 在 1981 年论文中提出平方根下界。他记述了 Sarvadaman Chowla、Paul Erdős 和 Ernst G. Straus 的早期幂次下界，以及 Richard M. Wilson 当时创下的更强下界。Thomas Beth 于 1983 年进一步提高指数。Thomas F. Bloom 将原问编为 Erdős 问题第 724 题。",
+      "motivation": "两两正交拉丁方族能有多大，随阶数而变。Erdős 问是否有一个固定的正系数，使每个充分大的阶数都能达到平方根阶的下界。",
+      "statement": "设 \\(f(n)\\) 为一族 \\(n\\) 阶两两正交拉丁方最多能包含的方阵数。是否存在实常数 \\(c>0\\) 和正整数 \\(N\\)，使得对每个整数 \\(n\\ge N\\)，都有\n\\[\nf(n)>c\\sqrt n \\,?\n\\]",
+      "title": "Erdős 第 724 题的两两正交拉丁方平方根下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-064035-E267-SquareRootLowerBoundForMutuallyOrthogonalLatinSquares",
+  "review_scope": {
+    "boundary_cases": "对自然数最终量词，阈值可提高到至少二，使整数与自然数的量化范围一致，且保证平方根严格正。任意固定阶都有非空且有界的候选基数集合。",
+    "correspondence": {
+      "conclusion": "冻结目标询问 f(n) 是否最终至少为同一个正系数乘以阶数平方根。因为阶数至少为一时平方根严格为正，缩小一半系数即可得到原文的严格大于。",
+      "correspondence": "有限阵列的逐行逐列与叠加条件双向等价，候选集大小存在最大值，自然数 atTop 等价于存在一个阈值后的全称量化。严格和非严格下界在存在正系数的量化下互相推出，证明或否证同一个冻结目标都能回答原问。",
+      "definitions": "英中稿所说的逐行逐列恰出现一次，以及叠加时每个有序符号对恰出现一次，均由同基数有限集合上的单射表达。Lean 用成对条件和有限集基数的最大值定义 f(n)。",
+      "hypotheses": "存在正实系数和正整数阈值。对达到阈值的每个整数阶，均须使用同一系数。集合成员同阶，任意两个不同成员须正交。",
+      "reviewer": "site-review-ebuGZv_WEukssqz1in8r1reL7WoAKZ_g7LDEbyc2Z18",
+      "scope": "题号 724 来自 Erdős Problems 索引。冻结范围是原文该段的平方根下界。管理回读的 subject/combinatorics、source/research-paper、form/conjecture 和 collection/erdos-problems 均与来源和对象相符。",
+      "source_statement": "Paul Erdős 的 Combinatorica 1981 年论文第 VI 节，Rényi PDF 第 11 页，段首为 “Another challenging and interesting problem”。其中定义 f(n) 为 n 阶两两正交拉丁方的最大个数，末句是 “The \"final Truth\" is perhaps f(n) > cn^{1/2}.” https://users.renyi.hu/~p_erdos/1981-16.pdf#page=11"
+    },
+    "dependencies": "冻结代码导入 Mathlib 以使用 Matrix、Finset、Set.Pairwise、Nat sSup、atTop 和 Real.sqrt。结构、正交关系和目标已与注释中登记的 Formal Conjectures 固定提交核对，数学对应关系由这些定义和有限性得到。",
+    "domains": "n、行列指标、符号与族基数分别使用自然数、Fin n、Fin n 与自然数。正系数、自然数阶的平方根及下界比较使用实数。",
+    "nonvacuity": "每个正阶存在循环拉丁方，空集始终是候选，有限个矩阵给出族大小上限。目标中的系数严格为正，自然数尾部无上界，因而实质要求族大小在全部充分大阶上增长。",
+    "preparer": "site-publication-cadae2d6a46827bcd526b10ee74a693272c6e413",
+    "reviewer": "site-review-ebuGZv_WEukssqz1in8r1reL7WoAKZ_g7LDEbyc2Z18",
+    "source_sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308",
+    "target_digest": "588153f4e30169a62b6f93b2995937b7c172d5cb6f29ebdc91c9f7b0e257a8e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section VI, p. 11 in the Rényi Institute PDF. The paragraph beginning “Another challenging and interesting problem”, final sentence.",
+    "path": "README.md",
+    "prior_credit": "Erdős records a power lower bound by Sarvadaman Chowla, Paul Erdős and Ernst G. Straus, and a stronger one by Richard M. Wilson. Thomas Beth later raised the exponent to the reciprocal of fourteen point eight. The frozen proposition expresses the square-root conjecture.",
+    "revision": "cadae2d6a46827bcd526b10ee74a693272c6e413",
+    "sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308"
+  },
+  "source_digest": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308",
+  "sources": {
+    "README.md": {
+      "sha256": "4597ef7c55e374cb68c8c41821a9ce25105282d935d8b519090a88df1e6a8308"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n/-!\nAdapted from `FormalConjectures/ErdosProblems/724.lean` and\n`FormalConjecturesForMathlib/Combinatorics/LatinSquare.lean` at commit\n`9bc65daced6ad17f08f3fada894af359ce75c38b` of Formal Conjectures.\nThe definitions used by the conjecture are self-contained here, and the\noriginal theorem statement is exposed as the publication's proposition.\n-/\n\n/-- A square with symbols in `Fin n` and no repeated symbol in any row or column. -/\nstructure Erdos724.LatinSquare (n : ℕ) where\n  mat : Matrix (Fin n) (Fin n) (Fin n)\n  row_injective : ∀ i, Function.Injective (mat i)\n  col_injective : ∀ j, Function.Injective (mat.transpose j)\n\n/-- The ordered pair of symbols determines its cell in two superimposed squares. -/\ndef Erdos724.IsOrthogonal {n : ℕ} (L M : Erdos724.LatinSquare n) : Prop :=\n  Function.Injective fun p : Fin n × Fin n => (L.mat p.1 p.2, M.mat p.1 p.2)\n\n/-- The maximum size of a pairwise orthogonal set of Latin squares of order `n`. -/\nnoncomputable def Erdos724.maxMOLS (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ S : Finset (Erdos724.LatinSquare n), S.card = k ∧\n    (S : Set (Erdos724.LatinSquare n)).Pairwise Erdos724.IsOrthogonal}\n\nopen Filter\n\n/-- Erdős's square-root lower bound for all sufficiently large orders. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * Real.sqrt (n : ℝ) ≤ (Erdos724.maxMOLS n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "588153f4e30169a62b6f93b2995937b7c172d5cb6f29ebdc91c9f7b0e257a8e2"
+  },
+  "target_id": "proposition"
+}
